@@ -1,0 +1,6 @@
+# Диаграммы классов Сайта
+![Controllers](https://github.com/curlex97/todoteamgroup/blob/master/Documentation/UML/Controllers_UML.png?raw=true)
+
+![Helpers](https://github.com/curlex97/todoteamgroup/blob/master/Documentation/UML/Helpers_UML.png?raw=true)
+
+![Models](https://github.com/curlex97/todoteamgroup/blob/master/Documentation/UML/Models_UML.png?raw=true)
