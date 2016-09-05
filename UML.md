@@ -8,3 +8,6 @@
 
 ### Models
 ![Models](https://github.com/curlex97/todoteamgroup/blob/master/Documentation/UML/Models_UML.png?raw=true)
+***
+
+# Диаграммы классов iOS-приложения
