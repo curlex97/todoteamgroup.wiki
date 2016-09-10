@@ -11,3 +11,12 @@
 ***
 
 # Диаграммы классов iOS-приложения
+
+### Models
+![Models](https://github.com/curlex97/todoteamgroup/blob/master/Documentation/UML/ios_models.png?raw=true)
+
+### Managers
+![Managers](https://github.com/curlex97/todoteamgroup/blob/master/Documentation/UML/ios_managers.png?raw=true)
+
+### ViewControllers
+![ViewControllers](https://github.com/curlex97/todoteamgroup/blob/master/Documentation/UML/ios_viewcontrollers.png?raw=true)
