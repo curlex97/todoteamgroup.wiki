@@ -4,11 +4,17 @@
 
 ### /categories
 GET ?token=abc...123&device_id=456aaa  
+
+>  передаём также user_id
+
 _request_  
   ```
   empty
   ```  
 CategoryController getMany()  
+
+> Нам не нужен is_deleted
+
 _response_  
 ```
 {
@@ -135,5 +141,4 @@ _response_
     "status": 200
 } 
 ```  
-
 
