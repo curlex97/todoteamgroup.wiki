@@ -43,9 +43,9 @@
 		"status":"succsess",
 		"data":
 			{
-				"user_id":13,
+				"user_id":"1",
 				"user_name":"John Doe",
-				"token":"JDJhJDEwJFc2QzMuREpzWFJJSVNyWS9lZUc0bkEk"
+				"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk"
 			}
 	}
 ## User ##
@@ -79,7 +79,7 @@ UserController register()
     	"status":"succsess",
     	"data":
     		{
-    			"id":"13",
+    			"id":"1",
     			"name":"John Doe",
     			"email":"johndoe@mail.com",
     			"salt":"$2a$10$XeOxvXFmsbpKUwhmRGAt4A$",
@@ -98,15 +98,14 @@ UserController register()
 
     {
     	"user_id":"1",
-		"device_id":"web",
+	"device_id":"web",
     	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
     	"class":"user",
     	"method":"login",
     	"data":
 			{
 				"email":"johndoe@mail.com",
-				"password":"123456",
-				"device_id":"web"
+				"password":"TcxbToQ33f"
 			}
     }
 
@@ -122,9 +121,9 @@ UserController login()
     	"status":"succsess",
     	"data":
     		{
-    			"user_id":13,
+    			"user_id":"1",
     			"user_name":"John Doe",
-    			"token":"JDJhJDEwJFc2QzMuREpzWFJJSVNyWS9lZUc0bkEk"
+    			"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk"
     		}
     }
 
@@ -135,12 +134,11 @@ UserController login()
 **Server request**
 
     {
-    	"user_id":"13",
+    	"user_id":"1",
     	"device_id":"web",
-    	"token":"JDJhJDEwJFc2QzMuREpzWFJJSVNyWS9lZUc0bkEk",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
     	"class":"user",
-    	"method":"logout",
-    	"data":""
+    	"method":"logout"
     }
 
 **Backend**
@@ -154,14 +152,44 @@ UserController logout()
     }
 
 ----------
+
+Метод **getProfile**  – применяется для получения данных пользователя из базы.
+
+**Server request**
+
+    {
+	    "user_id":"1",
+	    "device_id":"web",
+	    "token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
+	    "class":"user",
+	    "method":"getProfile"
+    }
+
+**Backend**
+
+UserController getProfile()
+
+**Server response**
+
+    {
+    	"status":"succsess",
+    	"data":
+    		{
+    			"name":"John Doe",
+    			"email":"johndoe@mail.com"
+    		}
+    }
+
+----------
+
 Метод **changePassword**  – осуществляет сброс текущего пароля, генерацию и отправку нового пароля на email указанный пользователем.
 
 **Server request**
 
     {
-    	"user_id":"13",
+    	"user_id":"1",
     	"device_id":"web",
-    	"token":"JDJhJDEwJFc2QzMuREpzWFJJSVNyWS9lZUc0bkEk",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
     	"class":"user",
     	"method":"changePassword",
     	"data":
@@ -180,7 +208,7 @@ UserController changePassword()
     	"status":"succsess",
     	"data":
     		{
-    			"id":"21",
+    			"id":"1",
     			"name":"John Doe",
     			"email":"johndoeyui@mail.com",
     			"salt":"$2a$10$dp9GMmJykcJEwMu3fmvhpw$",
@@ -198,9 +226,9 @@ UserController changePassword()
 **Server request**
 
     {
-    	"user_id":"13",
+    	"user_id":"1",
     	"device_id":"web",
-    	"token":"JDJhJDEwJFc2QzMuREpzWFJJSVNyWS9lZUc0bkEk",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
     	"class":"user",
     	"method":"changeEmail",
     	"data":
@@ -220,7 +248,8 @@ UserController changeEmail()
     	"status":"succsess",
     	"data":
     		{
-    			"id":"13","name":"John Doe",
+    			"id":"1",
+    			"name":"John Doe",
     			"email":"johndoe_new@mail.com",
     			"salt":"$2a$10$YpROEADqrjpxggoUT.ubpA$",
     			"password":"$2a$10$YpROEADqrjpxggoUT.ubp.4NTS0P6x6KbzLjYI4SspbFjsO7d6L4W",
@@ -239,9 +268,9 @@ UserController changeEmail()
 **Server request**
 
     {
-    	"user_id":"13",
+    	"user_id":"1",
     	"device_id":"web",
-    	"token":"JDJhJDEwJFc2QzMuREpzWFJJSVNyWS9lZUc0bkEk",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
     	"class":"setting",
     	"method":"getSettings"
     }
@@ -256,11 +285,16 @@ SettingsController getSettings()
     	"status":"succsess",
     	"data":
     		{
-    			"start_page":
-    			"today",
+    			"start_page":"tomorrow",
     			"page_type":"box",
-    			"date_format":"today",
-    			"time_format":"24"
+    			"date_format":"mm\/dd\/yy",
+    			"time_format":"12",
+    			"start_day":"sunday",
+    			"user_categories":
+    				{
+    					"1":"Fishing",
+    					"2":"Birthday"
+    				}
     		}
     }
 
@@ -271,16 +305,17 @@ SettingsController getSettings()
 **Server request**
 
     {
-    	"user_id":"13",
+    	"user_id":"1",
     	"device_id":"web",
-    	"token":"JDJhJDEwJFc2QzMuREpzWFJJSVNyWS9lZUc0bkEk",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
     	"class":"setting",
     	"method":"setSettings",
     	"data":
     		{
     			"start_page":"tomorrow",
     			"date_format":"DD\/MM\/YY",
-    			"time_format":"12"
+    			"time_format":"12",
+    			"start_day":"monday"
     		}
     }
 
@@ -294,12 +329,13 @@ SettingsController setSettings()
     	"status":"succsess",
     	"data":
     		{
-    			"id":"8",
-    			"user_id":"13",
+    			"id":"1",
+    			"user_id":"1",
     			"start_page":"tomorrow",
     			"page_type":"box",
     			"date_format":"DD\/MM\/YY",
     			"time_format":"12",
+				"start_day":"sunday",
     			"settings_sync_status":"2016-09-19 23:03:01"
     		}
     }
