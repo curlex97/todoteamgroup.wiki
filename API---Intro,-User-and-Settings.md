@@ -77,19 +77,53 @@ UserController register()
 
     {
     	"status":"succsess",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
     	"data":
     		{
-    			"id":"1",
-    			"name":"John Doe",
-    			"email":"johndoe@mail.com",
-    			"salt":"$2a$10$XeOxvXFmsbpKUwhmRGAt4A$",
-    			"password":"$2a$10$XeOxvXFmsbpKUwhmRGAt4.zbIPz8n2DS8N6Ln9Puk07AcBI0dtUHO",
-    			"created_at":"2016-09-16 13:07:44",
-    			"lastvisit_date":"2016-09-16 13:07:44",
-    			"user_sync_status":"2016-09-16 13:07:44",
-    			"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk"
-    		}
-    }
+    			"users":
+    				{
+    					"user_id":"1",
+    					"name":"John Doe",
+    					"email":"johndoe@mail.com",
+    					"salt":"$2a$10$QEyURWmALdMFS38QeS.KcA$",
+    					"password":"$2a$10$QEyURWmALdMFS38QeS.Kc.gHj4DEefLl04IdsAt5e.oS6jS1K.Mbe",
+    					"created_at":"2016-09-22 20:30:54",
+    					"lastvisit_date":"2016-09-22 20:30:54",
+    					"user_sync_status":"2016-09-22 20:30:54"
+    				},
+    			"settings":
+    				{
+    					"id":"1",
+    					"user_id":"1",
+    					"start_page":"today",
+    					"page_type":"box",
+    					"date_format":"dd\/mm\/yy",
+    					"time_format":"24",
+    					"time":"2016-09-22 20:30:54"
+    				},
+    			"categories":
+    				[
+    					{
+    						"id":"1",
+    						"category_name":"Personal",
+    						"user_id":"1",
+    						"is_deleted":"0",
+    						"category_sync_status":"2016-09-22 20:30:54"
+    					},
+    					{
+    						"id":"2",
+    						"category_name":"Shopping",
+    						"user_id":"1",
+    						"is_deleted":"0",
+    						"category_sync_status":"2016-09-22 20:30:54"
+    					},
+    					{
+    						"id":"3",
+    						"category_name":"Work",
+    						"user_id":"1",
+    						"is_deleted":"0",
+    						"category_sync_status":"2016-09-22 20:30:54"
+    	
 
 ----------
 Метод **login**  – осуществляет авторизацию пользователя на сервисе.
