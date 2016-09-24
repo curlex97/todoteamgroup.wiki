@@ -77,7 +77,7 @@ UserController register()
 
     {
     	"status":"succsess",
-    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
+    	"token":"JDJhJDEwJFovNmxFeWw5MkJzUDVzbVhVZzZ3T1Ek",
     	"data":
     		{
     			"users":
@@ -85,11 +85,11 @@ UserController register()
     					"user_id":"1",
     					"name":"John Doe",
     					"email":"johndoe@mail.com",
-    					"salt":"$2a$10$QEyURWmALdMFS38QeS.KcA$",
-    					"password":"$2a$10$QEyURWmALdMFS38QeS.Kc.gHj4DEefLl04IdsAt5e.oS6jS1K.Mbe",
-    					"created_at":"2016-09-22 20:30:54",
-    					"lastvisit_date":"2016-09-22 20:30:54",
-    					"user_sync_status":"2016-09-22 20:30:54"
+    					"salt":"$2a$10$Yb.A81uZXP4qGvsnRXVzEw$",
+    					"password":"$2a$10$Yb.A81uZXP4qGvsnRXVzEuu5claObVzPT1.69tnJC0UOijEnPXBmm",
+    					"created_at":1474707323,
+    					"lastvisit_date":1474707323,
+    					"user_sync_status":1474707323
     				},
     			"settings":
     				{
@@ -99,31 +99,33 @@ UserController register()
     					"page_type":"box",
     					"date_format":"dd\/mm\/yy",
     					"time_format":"24",
-    					"time":"2016-09-22 20:30:54"
+    					"start_day":"sunday",
+    					"settings_sync_status":1474707323
     				},
     			"categories":
     				[
     					{
     						"id":"1",
     						"category_name":"Personal",
-    						"user_id":"1",
-    						"is_deleted":"0",
-    						"category_sync_status":"2016-09-22 20:30:54"
+    						"user_id":"1","is_deleted":"0",
+    						"category_sync_status":1474707323
     					},
     					{
     						"id":"2",
     						"category_name":"Shopping",
     						"user_id":"1",
     						"is_deleted":"0",
-    						"category_sync_status":"2016-09-22 20:30:54"
+    						"category_sync_status":1474707323
     					},
     					{
     						"id":"3",
     						"category_name":"Work",
-    						"user_id":"1",
-    						"is_deleted":"0",
-    						"category_sync_status":"2016-09-22 20:30:54"
-    	
+    						"user_id":"1","is_deleted":"0",
+    						"category_sync_status":1474707323
+    					}
+    				]
+    			}
+    }
 
 ----------
 Метод **login**  – осуществляет авторизацию пользователя на сервисе.
@@ -247,9 +249,9 @@ UserController changePassword()
     			"email":"johndoeyui@mail.com",
     			"salt":"$2a$10$dp9GMmJykcJEwMu3fmvhpw$",
     			"password":"$2a$10$dp9GMmJykcJEwMu3fmvhpumM0oprj44FGytSa2ZK.EPkcGOKlVmgC",
-    			"created_at":"2016-09-19 18:43:13",
-    			"lastvisit_date":"2016-09-19 18:43:13",
-    			"user_sync_status":"2016-09-19 19:11:56"
+    			"created_at":1474565454,
+    			"lastvisit_date":1474568733,
+    			"user_sync_status":1474707967
     		}
     }
 
@@ -287,9 +289,9 @@ UserController changeEmail()
     			"email":"johndoe_new@mail.com",
     			"salt":"$2a$10$YpROEADqrjpxggoUT.ubpA$",
     			"password":"$2a$10$YpROEADqrjpxggoUT.ubp.4NTS0P6x6KbzLjYI4SspbFjsO7d6L4W",
-    			"created_at":"2016-09-17 23:41:42",
-    			"lastvisit_date":"2016-09-19 20:25:52",
-    			"user_sync_status":"2016-09-19 20:34:02"
+    			"created_at":1474707323,
+    			"lastvisit_date":1474708920,
+    			"user_sync_status":1474709121
     		}
     }
 
@@ -347,7 +349,7 @@ SettingsController getSettings()
     	"data":
     		{
     			"start_page":"tomorrow",
-    			"date_format":"DD\/MM\/YY",
+    			"date_format":"dd\/mm\/yy",
     			"time_format":"12",
     			"start_day":"monday"
     		}
@@ -367,10 +369,10 @@ SettingsController setSettings()
     			"user_id":"1",
     			"start_page":"tomorrow",
     			"page_type":"box",
-    			"date_format":"DD\/MM\/YY",
+    			"date_format":"dd\/mm\/yy",
     			"time_format":"12",
 				"start_day":"sunday",
-    			"settings_sync_status":"2016-09-19 23:03:01"
+    			"settings_sync_status":1474709698
     		}
     }
 
