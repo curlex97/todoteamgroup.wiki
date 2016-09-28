@@ -1,9 +1,9 @@
 ## Sync ##
-Процесс синхронизации клиента и сервера регламентируется классом **Sync**. Инициализация процесса синхронизации производиться методом **startSync**. Проанализировав ответ сервера, приложение принимает решение о необходимости полной синхронизации устройства и инициализирует этот процесс.
+Процесс синхронизации клиента и сервера регламентируется классом **Sync**. Инициализация процесса синхронизации производиться методом **startSync**. Проанализировав ответ сервера, приложение принимает решение о необходимости  синхронизации устройства с сервером и инициализирует этот процесс.
 
-Синхронизациия устройства производиться путем последовательного вызова методов данного класса в строго определенном порядке. Вызов методов класса synk производится в том же порядке в каком они описаны в данном документе. В случае если какой-либо из методов возвращает ошибку. Производится повторный вызов данного метода. Синхронизация считается выполненной только в том случае, если все методы данного класса вернули статус **succsess**
+Синхронизациия устройства производиться путем последовательного вызова методов данного класса в определенном порядке и зависит от степени рассинхронизации мобильного устройства и сервера.
 
-Метод **startSync**  – Инициализирует процесс синхронизации. Ответ данного метода позволяет принять решение о необходимости проведения полной процедуры синхронизации в случае если такая необходимость присутствует.
+Метод **startSync**  – Инициализирует процесс синхронизации. Ответ данного метода позволяет принять решение о необходимости проведения той или иной процедуры синхронизации в случае если такая необходимость присутствует.
 
 **Server request**
 
@@ -11,7 +11,7 @@
     	"user_id":"1",
     	"device_id":"567-567-567-567",
     	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
-    	"class":"Sync",
+    	"class":"sync",
     	"method":"startSync",
 		"data":
     		{
@@ -36,6 +36,7 @@ SyncController startSync()
                 "syncSubtasks ":1
             }
     }
+*В данном случае синхронизация не требуется. Если какой-либо ключ массива data вернет 0 - необходимо провести синхронизацию. При этом необходимо помнить, что если в базе данных рассинхронизированы несколько таблиц - таблицы содержащие внешние ключи вызываются в последнюю очередь. (Например, при рассинхронизации таблиц Tasks и Subtasks вначале вызывается метод syncTasks и лишь затем метод syncSubtasks)
 
 ----------
 
@@ -47,7 +48,7 @@ SyncController startSync()
     	"user_id":"1",
     	"device_id":"567-567-567-567",
     	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
-    	"class":"Sync",
+    	"class":"sync",
     	"method":"syncUsers",
 		"data":
     		{
@@ -61,19 +62,11 @@ SyncController syncUsers()
 
 **Server response**
 
-В случае если все синхронизированно:
-
-    {
-    	"status":” success”,
-    }
-
-В случае если есть данные для синхронизации:
-
     {
     	"status":"succsess",
     	"data":
     		{
-				"user_id":"1",
+				"id":"1",
 				"name":"Johny Doe",
 				"email":"johndoe@mailinator.com",
 				"salt":"$2a$10$Yb.A81uZXP4qGvsnRXVzEw$",
@@ -94,7 +87,7 @@ SyncController syncUsers()
     	"user_id":"1",
     	"device_id":"567-567-567-567",
     	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
-    	"class":"Sync",
+    	"class":"sync",
     	"method":"syncSettings"
 		"data":
     		{
@@ -107,14 +100,6 @@ SyncController syncUsers()
 SyncController syncSettings()
 
 **Server response**
-
-В случае если все синхронизированно:
-
-    {
-    	"status":” success”,
-    }
-
-В случае если есть данные для синхронизации:
 
     {
     	"status":"succsess",
@@ -141,7 +126,7 @@ SyncController syncSettings()
     	"user_id":"1",
     	"device_id":"567-567-567-567",
     	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
-    	"class":"Sync",
+    	"class":"sync",
     	"method":"syncCategories"
 		"data":
     		{
@@ -154,14 +139,6 @@ SyncController syncSettings()
 SyncController syncCategories()
 
 **Server response**
-
-В случае если все синхронизированно:
-
-    {
-    	"status":” success”,
-    }
-
-В случае если есть данные для синхронизации:
 
     {
     	"status":"succsess",
@@ -195,7 +172,7 @@ SyncController syncCategories()
     	"user_id":"1",
     	"device_id":"567-567-567-567",
     	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
-    	"class":"Sync",
+    	"class":"sync",
     	"method":"syncTasks"
 		"data":
     		{
@@ -208,14 +185,6 @@ SyncController syncCategories()
 SyncController syncTasks()
 
 **Server response**
-
-В случае если все синхронизированно:
-
-    {
-    	"status":” success”,
-    }
-
-В случае если есть данные для синхронизации:
 
     {
     	"status":"succsess",
@@ -266,7 +235,7 @@ SyncController syncTasks()
     	"user_id":"1",
     	"device_id":"567-567-567-567",
     	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
-    	"class":"Sync",
+    	"class":"sync",
     	"method":"syncSubtasks"
 		"data":
     		{
@@ -279,14 +248,6 @@ SyncController syncTasks()
 SyncController syncSubtasks()
 
 **Server response**
-
-В случае если все синхронизированно:
-
-    {
-    	"status":” success”,
-    }
-
-В случае если есть данные для синхронизации:
 
     {
     	"status":"succsess",
@@ -310,3 +271,7 @@ SyncController syncSubtasks()
 		            "is_deleted": 0,
 		            "subtask_sync_status": 14254564,
 		        }
+	    	]
+	}
+
+----------
