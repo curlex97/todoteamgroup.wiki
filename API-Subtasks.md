@@ -5,18 +5,17 @@
 
 **Server request**
 ```
-    {
-        "user_id":"4",
-        "device_id":"web",
-        "token":"111",
-        "class":"subtask",
-        "method":"getOne",
-        "data":
-            {
-                "id":1,
-                "task_id": 1,
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"subtask",
+   "method":"getOne",
+   "data":{
+      "id":"13",
+      "task_id":"47"
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -28,12 +27,12 @@ SubtaskController getOne()
 {
    "status":"success",
    "data":{
-      "id":"1",
-      "task_id":"27",
-      "name":"by phone",
+      "id":"13",
+      "task_id":"47",
+      "name":"milk",
       "is_completed":"0",
       "is_deleted":"0",
-      "subtask_sync_status":null
+      "subtask_sync_status":"1475417865"
    }
 }
 ```
@@ -43,17 +42,14 @@ SubtaskController getOne()
 
 **Server request**
 ```
-    {
-        "user_id":"4",
-        "device_id":"web",
-        "token":"111",
-        "class":"subtask",
-        "method":"getMany",
-        "data":
-            {
-                "task_id": 27
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"subtask",
+   "method":"getMany",
+   "data":{"task_id":47}
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -66,20 +62,20 @@ SubtaskController getMany()
    "status":"success",
    "data":[
       {
-         "id":"1",
-         "task_id":"27",
-         "name":"by phone",
+         "id":"13",
+         "task_id":"47",
+         "name":"milk",
          "is_completed":"0",
          "is_deleted":"0",
-         "subtask_sync_status":null
+         "subtask_sync_status":"1475417865"
       },
       {
-         "id":"2",
-         "task_id":"27",
-         "name":"on mobile",
+         "id":"14",
+         "task_id":"47",
+         "name":"water",
          "is_completed":"0",
          "is_deleted":"0",
-         "subtask_sync_status":null
+         "subtask_sync_status":"1475418033"
       }
    ]
 }
@@ -89,18 +85,20 @@ SubtaskController getMany()
 
 **Server request**
 ```
-    {
-        "user_id":"4",
-        "device_id":"web",
-        "token":"111",
-        "class":"subtask",
-        "method":"add",
-        "data":
-            {
-                "task_id": 27,
-                "name": "call in the evening"
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"subtask",
+   "method":"add",
+   "data":{
+      "task_id":"47",
+      "name":"milk",
+      "is_completed":"0",
+      "is_deleted":"0",
+      "subtask_sync_status":null
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -110,8 +108,15 @@ SubtaskController add()
 **Server response**
 ```
 {
-    "status":"success",
-    "data":"3"
+   "status":"success",
+   "data":{
+      "id":"13",
+      "task_id":"47",
+      "name":"milk",
+      "is_completed":"0",
+      "is_deleted":"0",
+      "subtask_sync_status":"1475417865"
+   }
 }
 ```
 
@@ -119,19 +124,21 @@ SubtaskController add()
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"subtask",
-        "method":"update",
-        "data":
-            {
-                "id": 1,
-                "task_id": 27,
-                "name": "call dady too"
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"subtask",
+   "method":"update",
+   "data":{
+      "id":"13",
+      "task_id":"47",
+      "name":"chocolate milk",
+      "is_completed":"0",
+      "is_deleted":"0",
+      "subtask_sync_status":"1475417865"
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -141,7 +148,15 @@ SubtaskController update()
 **Server response**
 ```
 {
-   "status":"success"
+   "status":"success",
+   "data":{
+      "id":"13",
+      "task_id":"47",
+      "name":"chocolate milk",
+      "is_completed":"0",
+      "is_deleted":"0",
+      "subtask_sync_status":"1475418150"
+   }
 }
 ```
 
@@ -149,18 +164,22 @@ SubtaskController update()
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"subtask",
-        "method":"delete",
-        "data":
-            {
-                "id": 4,
-                "task_id": 27,
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"subtask",
+   "method":"delete",
+   "data":{
+      "id":"13",
+      "task_id":"47",
+      "name":"chocolate milk",
+      "is_completed":"0",
+      "is_deleted":"1",
+      "subtask_sync_status":"1475418150"
+   }
+}
+
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -170,6 +189,14 @@ SubtaskController delete()
 **Server response**
 ```
 {
-   "status":"success"
+   "status":"success",
+   "data":{
+      "id":"13",
+      "task_id":"47",
+      "name":"chocolate milk",
+      "is_completed":"0",
+      "is_deleted":"1",
+      "subtask_sync_status":"1475418150"
+   }
 }
 ``` 
