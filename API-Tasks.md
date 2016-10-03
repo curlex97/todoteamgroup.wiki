@@ -5,17 +5,16 @@
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"getOne",
-        "data":
-            {
-                "id":1
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"getOne",
+   "data":{
+      "id":"48"
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -24,24 +23,25 @@ TaskController getOne()
 
 **Server response**
 ```
-    {
-       "status":"success",
-       "data":{
-          "id":"26",
-          "user_id":"1",
-          "category_id":null,
-          "task_type":"0",
-          "task_name":"call mom",
-          "task_description":null,
-          "created_at":"2016-09-18 23:33:57",
-          "task_reminder_time":null,
-          "task_priority":"5",
-          "is_completed":"0",
-          "task_completion_time":null,
-          "is_deleted":"0",
-          "task_sync_status":null
-       }
-    }
+{
+   "status":"success",
+   "data":{
+      "id":"48",
+      "user_id":"8",
+      "category_id":null,
+      "task_type":"1",
+      "task_name":"buy products",
+      "task_description":null,
+      "created_at":"1475425051",
+      "task_reminder_time":"1475591463",
+      "task_priority":"1",
+      "is_completed":"0",
+      "task_completion_time":"1475677863",
+      "is_deleted":"0",
+      "task_sync_status":"1475414251",
+      "subtasks":[]
+   }
+}
 ```
 
 
@@ -49,16 +49,15 @@ TaskController getOne()
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"getMany",
-        "data":
-            {
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"getMany",
+   "data":{
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -71,19 +70,34 @@ TaskController getMany()
    "status":"success",
    "data":[
       {
-         "id":"27",
-         "user_id":"4",
+         "id":"48",
+         "user_id":"8",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products",
+         "task_description":null,
+         "created_at":"1475425051",
+         "task_reminder_time":"1475591463",
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":"1475677863",
+         "is_deleted":"0",
+         "task_sync_status":"1475414251"
+      },
+      {
+         "id":"49",
+         "user_id":"8",
          "category_id":null,
          "task_type":"0",
          "task_name":"call mom",
-         "task_description":null,
-         "created_at":"2016-09-18 23:52:16",
+         "task_description":"call mother today",
+         "created_at":"1475425226",
          "task_reminder_time":null,
          "task_priority":"1",
          "is_completed":"0",
-         "task_completion_time":null,
+         "task_completion_time":"1475418663",
          "is_deleted":"0",
-         "task_sync_status":null
+         "task_sync_status":"1475414426"
       }
    ]
 }
@@ -93,17 +107,17 @@ TaskController getMany()
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"getManyFilter",
-        "data":
-            {
-                "category_id": 1
-            }
-    }
+Formatted JSON Data
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"getManyFilter",
+   "data":{
+      "task_completion_time":"today"
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -116,34 +130,61 @@ TaskController getManyFilter()
    "status":"success",
    "data":[
       {
-         "id":"4",
-         "user_id":"1",
-         "category_id":"1",
+         "id":"49",
+         "user_id":"8",
+         "category_id":null,
          "task_type":"0",
          "task_name":"call mom",
-         "task_description":null,
-         "created_at":"2016-09-19 23:49:24",
+         "task_description":"call mother today",
+         "created_at":"1475425226",
          "task_reminder_time":null,
          "task_priority":"1",
          "is_completed":"0",
-         "task_completion_time":"2016-09-18 22:14:54",
+         "task_completion_time":"1475418663",
          "is_deleted":"0",
-         "task_sync_status":null
-      },
+         "task_sync_status":"1475414426"
+      }
+   ]
+}
+```
+
+Метод **getMainPage** – чтение всех задач с фильтром.
+
+**Server request**
+```
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"getMainPage",
+   "data":{}
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+TaskController getMainPage()
+
+**Server response**
+```
+{
+   "status":"success",
+   "data":[
       {
-         "id":"9",
-         "user_id":"1",
-         "category_id":"1",
+         "id":"49",
+         "user_id":"8",
+         "category_id":null,
          "task_type":"0",
          "task_name":"call mom",
-         "task_description":null,
-         "created_at":"2016-09-19 23:49:24",
+         "task_description":"call mother today",
+         "created_at":"1475425226",
          "task_reminder_time":null,
          "task_priority":"1",
          "is_completed":"0",
-         "task_completion_time":"2016-09-17 22:15:16",
+         "task_completion_time":"1475418663",
          "is_deleted":"0",
-         "task_sync_status":null
+         "task_sync_status":"1475414426"
       }
    ]
 }
@@ -153,18 +194,27 @@ TaskController getManyFilter()
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"add",
-        "data":
-            {
-                "category_id": 1,
-                "task_name": "call prandpa"
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"add",
+   "data":{
+      "user_id":"8",
+      "category_id":null,
+      "task_type":"1",
+      "task_name":"buy products",
+      "task_description":null,
+      "created_at":null,
+      "task_reminder_time":1475602263,
+      "task_priority":"1",
+      "is_completed":"0",
+      "task_completion_time":1475688663,
+      "is_deleted":"0",
+      "task_sync_status":null
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -174,8 +224,22 @@ TaskController add()
 **Server response**
 ```
 {
-    "status":"success",
-    "data":"28"
+   "status":"success",
+   "data":{
+      "id":"48",
+      "user_id":"8",
+      "category_id":null,
+      "task_type":"1",
+      "task_name":"buy products",
+      "task_description":null,
+      "created_at":"1475425051",
+      "task_reminder_time":"1475591463",
+      "task_priority":"1",
+      "is_completed":"0",
+      "task_completion_time":"1475677863",
+      "is_deleted":"0",
+      "task_sync_status":"1475414251"
+   }
 }
 ```
 
@@ -183,18 +247,28 @@ TaskController add()
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"update",
-        "data":
-            {
-                "id": 1,
-                "task_name": "call dad"
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"update",
+   "data":{
+      "id":"48",
+      "user_id":"8",
+      "category_id":null,
+      "task_type":"1",
+      "task_name":"buy food products",
+      "task_description":null,
+      "created_at":1475425051,
+      "task_reminder_time":1475591463,
+      "task_priority":"1",
+      "is_completed":"0",
+      "task_completion_time":1475677863,
+      "is_deleted":"0",
+      "task_sync_status":1475414251
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -204,25 +278,52 @@ TaskController update()
 **Server response**
 ```
 {
-   "status":"success"
+   "status":"success",
+   "data":{
+      "id":"48",
+      "user_id":"8",
+      "category_id":null,
+      "task_type":"1",
+      "task_name":"buy food products",
+      "task_description":null,
+      "created_at":"1475414251",
+      "task_reminder_time":"1475580663",
+      "task_priority":"1",
+      "is_completed":"0",
+      "task_completion_time":"1475667063",
+      "is_deleted":"0",
+      "task_sync_status":"1475414899"
+   }
 }
+
 ```
 
 Метод **delete** – удаление задачи.
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"delete",
-        "data":
-            {
-                "id": 4
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"delete",
+   "data":{
+      "id":"48",
+      "user_id":"8",
+      "category_id":null,
+      "task_type":"1",
+      "task_name":"buy food products",
+      "task_description":null,
+      "created_at":1475425051,
+      "task_reminder_time":1475591463,
+      "task_priority":"1",
+      "is_completed":"0",
+      "task_completion_time":1475677863,
+      "is_deleted":"1",
+      "task_sync_status":1475414899
+   }
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -232,7 +333,22 @@ TaskController delete()
 **Server response**
 ```
 {
-   "status":"success"
+   "status":"success",
+   "data":{
+      "id":"48",
+      "user_id":"8",
+      "category_id":null,
+      "task_type":"1",
+      "task_name":"buy food products",
+      "task_description":null,
+      "created_at":"1475425802",
+      "task_reminder_time":"1475580663",
+      "task_priority":"1",
+      "is_completed":"0",
+      "task_completion_time":"1475667063",
+      "is_deleted":"1",
+      "task_sync_status":"1475414899"
+   }
 }
 ``` 
 
@@ -240,16 +356,14 @@ TaskController delete()
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"getArchive",
-        "data":
-            {
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"getArchive",
+   "data":{}
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -262,52 +376,35 @@ TaskController getArchive()
    "status":"success",
    "data":[
       {
-         "id":"6",
-         "user_id":"1",
-         "category_id":"1",
+         "id":"50",
+         "user_id":"8",
+         "category_id":null,
          "task_type":"0",
          "task_name":"call mom",
-         "task_description":null,
-         "created_at":"2016-09-19 23:49:24",
-         "task_reminder_time":null,
-         "task_priority":"1",
-         "is_completed":"0",
-         "task_completion_time":"2016-09-17 22:15:16",
-         "is_deleted":"0",
-         "task_sync_status":null
-      },
-      {
-         "id":"7",
-         "user_id":"1",
-         "category_id":"1",
-         "task_type":"0",
-         "task_name":"call mom",
-         "task_description":null,
-         "created_at":"2016-09-19 23:49:24",
+         "task_description":"call mother today",
+         "created_at":"1475415086",
          "task_reminder_time":null,
          "task_priority":"1",
          "is_completed":"1",
-         "task_completion_time":null,
+         "task_completion_time":"1475407863",
          "is_deleted":"0",
-         "task_sync_status":null
+         "task_sync_status":"1475415114"
       }
-      ]
+   ]
 }
 ``` 
 Метод **getBacklog** – чтение задач без категории или времени завершения.
 
 **Server request**
 ```
-    {
-        "user_id":"1",
-        "device_id":"web",
-        "token":"111",
-        "class":"task",
-        "method":"getBacklog",
-        "data":
-            {
-            }
-    }
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"getBacklog",
+   "data":{}
+}
 ```  
 *В примере используется вэб браузер "device_id":"web"
 
@@ -320,34 +417,78 @@ TaskController getBacklog()
    "status":"success",
    "data":[
       {
-         "id":"5",
-         "user_id":"1",
+         "id":"41",
+         "user_id":"8",
          "category_id":null,
          "task_type":"0",
-         "task_name":"call mom",
+         "task_name":"",
          "task_description":null,
-         "created_at":"2016-09-19 23:49:24",
+         "created_at":"1475420296",
          "task_reminder_time":null,
          "task_priority":"1",
          "is_completed":"0",
          "task_completion_time":null,
          "is_deleted":"0",
-         "task_sync_status":null
+         "task_sync_status":"1475409496"
       },
       {
-         "id":"10",
-         "user_id":"1",
+         "id":"42",
+         "user_id":"8",
          "category_id":null,
          "task_type":"0",
-         "task_name":"call mom",
+         "task_name":"",
          "task_description":null,
-         "created_at":"2016-09-17 21:02:41",
+         "created_at":"1475420337",
          "task_reminder_time":null,
          "task_priority":"1",
          "is_completed":"0",
          "task_completion_time":null,
          "is_deleted":"0",
-         "task_sync_status":null
+         "task_sync_status":"1475409537"
       }
    ]
+}
+```
+Метод **search** – посик задач и подзадач
+
+**Server request**
+```
+{
+   "user_id":"8",
+   "device_id":"web",
+   "token":"JDJhJDEwJFpIU0V1eUI0V05NbFJ4clpVaUFHYUEk",
+   "class":"task",
+   "method":"search",
+   "data":{"search":"buy"}
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+TaskController search()
+
+**Server response**
+```
+{
+   "status":"success",
+   "data":{
+      "task":[         
+         {
+            "id":"48",
+            "user_id":"8",
+            "category_id":null,
+            "task_type":"1",
+            "task_name":"buy food products",
+            "task_description":null,
+            "created_at":"1475425802",
+            "task_reminder_time":"1475580663",
+            "task_priority":"1",
+            "is_completed":"0",
+            "task_completion_time":"1475667063",
+            "is_deleted":"1",
+            "task_sync_status":"1475414899"
+         }
+      ],
+      "subtask":[]
+   }
 }
