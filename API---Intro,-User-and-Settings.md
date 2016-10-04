@@ -337,6 +337,87 @@ SettingsController getSettings()
     }
 
 ----------
+## Settings ##
+Работа с пользовательскими настройками осуществляется посредством класса **Settings**.
+
+Метод **getSettings**  – Применяется для получения пользовательских настроек из базы.
+
+**Server request**
+
+    {
+    	"user_id":"1",
+    	"device_id":"web",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
+    	"class":"setting",
+    	"method":"getSettings"
+    }
+
+**Backend**
+
+SettingsController getSettings()
+
+**Server response**
+
+    {
+    	"status":"succsess",
+    	"data":
+    		{
+    			"start_page":"tomorrow",
+    			"page_type":"box",
+    			"date_format":"mm\/dd\/yy",
+    			"time_format":"12",
+    			"start_day":"sunday",
+				"settings_sync_status":"1475535427",
+    			"user_categories":
+    				{
+    					"1":"Personal",
+    					"2":"Shopping",
+						"3":"Work"
+    				}
+    		}
+    }
+
+## Settings ##
+Работа с пользовательскими настройками осуществляется посредством класса **Settings**.
+
+Метод **getSettings**  – Применяется для получения пользовательских настроек из базы.
+
+**Server request**
+
+    {
+    	"user_id":"1",
+    	"device_id":"web",
+    	"token":"JDJhJDEwJEhMVG4veXpiYzA1VE1IbEVTTVFUcEEk",
+    	"class":"setting",
+    	"method":"getSettings"
+    }
+
+**Backend**
+
+SettingsController getSettings()
+
+**Server response**
+
+    {
+    	"status":"succsess",
+    	"data":
+    		{
+    			"start_page":"tomorrow",
+    			"page_type":"box",
+    			"date_format":"mm\/dd\/yy",
+    			"time_format":"12",
+    			"start_day":"sunday",
+				"settings_sync_status":"1475535427",
+    			"user_categories":
+    				{
+    					"1":"Personal",
+    					"2":"Shopping",
+						"3":"Work"
+    				}
+    		}
+    }
+
+----------
 
 Метод **setSettings**  – Применяется для обновления пользовательских настроек в базе.
 
@@ -353,7 +434,8 @@ SettingsController getSettings()
     			"start_page":"tomorrow",
     			"date_format":"dd\/mm\/yy",
     			"time_format":"12",
-    			"start_day":"monday"
+    			"start_day":"monday",
+				"settings_sync_status":1475535427
     		}
     }
 
@@ -373,9 +455,11 @@ SettingsController setSettings()
     			"page_type":"box",
     			"date_format":"dd\/mm\/yy",
     			"time_format":"12",
-				"start_day":"sunday",
-    			"settings_sync_status":1474709698
+				"start_day":"monday",
+    			"settings_sync_status":1475610797
     		}
     }
+
+* Внимание, метод setSettings относится к, так называемым, UPDATE запросам. Ответ сервера зависит от параметра `settings_sync_status`. Сервер может как принять передаваемые Вами данные, так и отвергнуть их (если серверное значение `settings_sync_status` в кортеже настроек пользователя больше передаваемого значения). Во втором случае, в ответе "вернется" кортеж данных с сервера.
 
 ----------
