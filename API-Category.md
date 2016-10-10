@@ -123,6 +123,61 @@ CategoryController add()
    }
 }
 ```
+Метод **addMany** – добавление категории.
+
+**Server request**
+```
+{
+   "user_id":"1",
+   "device_id":"web",
+   "token":"JDJhJDEwJEdna3NGVE5wMnY1NUcxcXJlYUR4QXck",
+   "class":"category",
+   "method":"addMany",
+   "data":[
+      {
+         "id":null,
+         "category_name":"Movies",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":null
+      },
+      {
+         "id":null,
+         "category_name":"Shopping",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":null
+      }
+   ]
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+CategoryController addMany()
+
+**Server response**
+```
+{
+   "status":"success",
+   "data":[
+      {
+         "id":"7",
+         "category_name":"Movies",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":"1476038522"
+      },
+      {
+         "id":"8",
+         "category_name":"Shopping",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":"1476038523"
+      }
+   ]
+}
+```
 
 Метод **update** – обновление категории.
 
@@ -161,7 +216,61 @@ CategoryController update()
    }
 }
 ```
+Метод **updateMany** – обновление категории.
 
+**Server request**
+```
+{
+   "user_id":"1",
+   "device_id":"web",
+   "token":"JDJhJDEwJEdna3NGVE5wMnY1NUcxcXJlYUR4QXck",
+   "class":"category",
+   "method":"updateMany",
+   "data":[
+      {
+         "id":"7",
+         "category_name":"My Movies",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":"1476038522"
+      },
+      {
+         "id":"8",
+         "category_name":"My Shopping",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":"1476038523"
+      }
+   ]
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+CategoryController updateMany()
+
+**Server response**
+```
+{
+   "status":"success",
+   "data":[
+      {
+         "id":"7",
+         "category_name":"My Movies",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":"1476038625"
+      },
+      {
+         "id":"8",
+         "category_name":"My Shopping",
+         "user_id":"1",
+         "is_deleted":"0",
+         "category_sync_status":"1476038625"
+      }
+   ]
+}
+```
 Метод **delete** – удаление категории
 
 **Server request**
@@ -199,3 +308,40 @@ CategoryController delete()
    }
 }
 ``` 
+Метод **deleteMany** – удаление категории
+
+**Server request**
+```
+{
+   "user_id":"1",
+   "device_id":"web",
+   "token":"JDJhJDEwJEdna3NGVE5wMnY1NUcxcXJlYUR4QXck",
+   "class":"category",
+   "method":"deleteMany",
+   "data":[
+      {
+         "id":"7",
+         "category_name":"My Movies",
+         "user_id":"1",
+         "is_deleted":"1",
+         "category_sync_status":"1476038722"
+      },
+      {
+         "id":"8",
+         "category_name":"My Shopping",
+         "user_id":"1",
+         "is_deleted":"1",
+         "category_sync_status":"1476038723"
+      }
+   ]
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+CategoryController deleteMany()
+
+**Server response**
+```
+{
+   "status":"success",
