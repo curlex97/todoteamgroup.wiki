@@ -345,3 +345,21 @@ CategoryController deleteMany()
 ```
 {
    "status":"success",
+   "data":[
+      {
+         "id":"7",
+         "category_name":"My Movies",
+         "user_id":"1",
+         "is_deleted":"1",
+         "category_sync_status":"1476038625"
+      },
+      {
+         "id":"8",
+         "category_name":"My Shopping",
+         "user_id":"1",
+         "is_deleted":"1",
+         "category_sync_status":"1476038625"
+      }
+   ]
+}
+```
