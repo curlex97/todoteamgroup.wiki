@@ -206,7 +206,7 @@ TaskController getMainPage()
       "task_type":"1",
       "task_name":"buy products",
       "task_description":null,
-      "created_at":null,
+      "created_at":1475280010,
       "task_reminder_time":1475602263,
       "task_priority":"1",
       "is_completed":"0",
@@ -240,6 +240,94 @@ TaskController add()
       "is_deleted":"0",
       "task_sync_status":"1475414251"
    }
+}
+```
+
+Метод **addMany** – добавление задачи.
+
+**Server request**
+```
+{
+   "user_id":"1",
+   "device_id":"web",
+   "token":"JDJhJDEwJEdna3NGVE5wMnY1NUcxcXJlYUR4QXck",
+   "class":"task",
+   "method":"addMany",
+   "data":[
+      {
+         "id":null,
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products",
+         "task_description":null,
+         "created_at":1476037410,
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":null
+      },
+      {
+         "id":null,
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products",
+         "task_description":null,
+         "created_at":1476037410,
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":null
+      }
+   ]
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+TaskController addMany()
+
+**Server response**
+```
+{
+   "status":"success",
+   "data":[
+      {
+         "id":"1",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037342"
+      },
+      {
+         "id":"2",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037342"
+      }
+   ]
 }
 ```
 
@@ -297,6 +385,93 @@ TaskController update()
 }
 
 ```
+Метод **updateMany** – обновление задачи.
+
+**Server request**
+```
+{
+   "user_id":"1",
+   "device_id":"web",
+   "token":"JDJhJDEwJEdna3NGVE5wMnY1NUcxcXJlYUR4QXck",
+   "class":"task",
+   "method":"updateMany",
+   "data":[
+      {
+         "id":"1",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037342"
+      },
+      {
+         "id":"2",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037342"
+      }
+   ]
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+TaskController updateMany()
+
+**Server response**
+```
+{
+   "status":"success",
+   "data":[
+      {
+         "id":"1",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037527"
+      },
+      {
+         "id":"2",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037527"
+      }
+   ]
+}
+```
 
 Метод **delete** – удаление задачи.
 
@@ -349,6 +524,93 @@ TaskController delete()
       "is_deleted":"1",
       "task_sync_status":"1475414899"
    }
+}
+``` 
+Метод **deleteMany** – удаление задачи.
+
+**Server request**
+```
+{
+   "user_id":"1",
+   "device_id":"web",
+   "token":"JDJhJDEwJEdna3NGVE5wMnY1NUcxcXJlYUR4QXck",
+   "class":"task",
+   "method":"deleteMany",
+   "data":[
+      {
+         "id":"1",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"1",
+         "task_sync_status":"1476037342"
+      },
+      {
+         "id":"2",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"1",
+         "task_sync_status":"1476037342"
+      }
+   ]
+}
+```  
+*В примере используется вэб браузер "device_id":"web"
+
+**Backend**
+TaskController deleteMany()
+
+**Server response**
+```
+{
+   "status":"success",
+   "data":[
+      {
+         "id":"1",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037527"
+      },
+      {
+         "id":"2",
+         "user_id":"1",
+         "category_id":null,
+         "task_type":"1",
+         "task_name":"buy products for birthday",
+         "task_description":null,
+         "created_at":"1476037410",
+         "task_reminder_time":null,
+         "task_priority":"1",
+         "is_completed":"0",
+         "task_completion_time":null,
+         "is_deleted":"0",
+         "task_sync_status":"1476037527"
+      }
+   ]
 }
 ``` 
 
